@@ -4,6 +4,23 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.3.0] - 2026-12-09
+
+### Added
+
+- A sidebar entry: the hub now registers a row in the DSH sidebar next to
+  Plugins / Automations / other panellist entries, plus the page that row opens.
+  The page opens the catalogue panel immediately and keeps an **Open the model
+  catalog** button, so the panel can be reopened after it is closed.
+
+### Changed
+
+- The sidebar row and its page are paired the way DSH's own plugin pages are:
+  a `sidebar.panellist` registration with id `openrouter-models` and a `main`
+  registration with the same key, so selecting the row shows the hub page.
+- The existing `settings.models.footer` entry is kept unchanged, so hosts that
+  still render the native Models page reach the hub there as before.
+
 ## [0.2.1] - 2026-11-10
 
 ### Added

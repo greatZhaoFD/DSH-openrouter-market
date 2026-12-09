@@ -2,7 +2,7 @@
 
 English | [中文](README.md)
 
-An official-format **DeepSeek Harness plugin bundle** that adds an **OpenRouter model hub** to DSH Settings → Models: browse the live OpenRouter catalogue with per-provider pricing, quantization and availability, save per-model routing strategies, and merge picked models into DSH's OpenRouter model configuration.
+An official-format **DeepSeek Harness plugin bundle** that adds an **OpenRouter model hub** to DSH: a dedicated sidebar row (next to Plugins / Automations / other panellist entries) that opens the editor directly, plus the original entry at the bottom of **Settings → Models**. Browse the live OpenRouter catalogue with per-provider pricing, quantization and availability, save per-model routing strategies, and merge picked models into DSH's OpenRouter model configuration.
 
 The repository ships the built bundle (`lib/index.js`, `lib/client.js`); there is no build step, so an install is immediately runnable.
 
@@ -18,7 +18,7 @@ The repository ships the built bundle (`lib/index.js`, `lib/client.js`); there i
 
 1. In DSH Desktop, open **Plugins → Add plugin**.
 2. Choose **npm registry**, enter `dsh-openrouter-market`, and select **Install**.
-3. Quit and restart DSH, then open **Settings → Models**.
+3. Quit and restart DSH, then check the sidebar for the new **OpenRouter Models** row (the bottom of **Settings → Models** still has an entry too).
 
 Installation by package name will be available after the package is published to the public npm registry. Before then, use the GitHub option in the same installer and enter `https://github.com/greatZhaoFD/dsh-openrouter-market.git`. Choose one installation method.
 
@@ -26,7 +26,7 @@ Installation by package name will be available after the package is published to
 
 1. **Configure your OpenRouter API key.** In DSH, go to **Settings → Models → Add model provider**, choose OpenRouter, and save your API key. If you already have an `openrouter` provider, edit it instead. By default the plugin reads the `OPENROUTER_API_KEY` DSH credential.
 2. **Manage the model list through the plugin.** When first switching over, clear the preselected models under **Available models** in DSH's built-in OpenRouter provider settings. Keep the provider and its API key, then use the plugin to import the models you want. You can review imported models in the plugin's local configuration tab.
-3. **Import the models you need.** Open **OpenRouter Models** at the bottom of **Settings → Models**. Find a model and expand it using the arrow on the left. Compare provider prices, latency, throughput, and uptime, then choose **Import to DSH config** for that model. It will appear in the DSH model picker.
+3. **Import the models you need.** Open **OpenRouter Models** from the sidebar (or at the bottom of **Settings → Models**). Find a model and expand it using the arrow on the left. Compare provider prices, latency, throughput, and uptime, then choose **Import to DSH config** for that model. It will appear in the DSH model picker. After the panel is closed, the page keeps an **Open the model catalog** button.
 4. **Configure routing if needed.** Expand a model, set `Only`, `Ignore`, manual ordering, or metric sorting, and choose **Save**. In the local configuration tab, expand an imported model to review its saved strategy or choose **Test route**. The test sends a live request and shows the provider that answered.
 
 ## Configuration
@@ -99,7 +99,8 @@ Disabling the plugin never edits unrelated profile configuration.
 
 | Symptom | Check |
 | --- | --- |
-| No entry at the bottom of Settings → Models | Is the bundle enabled, and did Desktop fully restart? The Client bundle loads at process start. |
+| No sidebar row | Is the bundle enabled, and did Desktop fully restart? The Client bundle loads at process start. |
+| No entry at the bottom of Settings → Models | Same checks; some shells (for example an interface with ds-bot installed) hide the native Models page, so use the sidebar row there. |
 | Empty model list or 401 | Is `OPENROUTER_API_KEY` present in DSH credentials with the same name as `apiKeyEnv`? |
 | Is the Host half alive? | `$DSH_HOME/storages/openrouter-models/host-alive.json` (`stage` / `mounted`), or `http://127.0.0.1:<port>/api/openrouter-models/status`. |
 | Verify routing and the provider | Click **Test route** for the model (or open `/api/openrouter-models/probe?model=<model id>`) and read `provider`; cross-check against OpenRouter's Activity page. |

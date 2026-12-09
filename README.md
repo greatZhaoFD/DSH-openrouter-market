@@ -2,7 +2,7 @@
 
 [English](README.en.md) | 中文
 
-在 DeepSeek Harness 的「设置 → Models」页底部提供「OpenRouter 模型库」：浏览 OpenRouter 实时模型目录与各家 Provider 的价格 / 量化 / 可用性，保存分模型路由策略，并按模型导入到 DSH 的 OpenRouter 模型配置。
+在 DeepSeek Harness 里提供「OpenRouter 模型库」：侧边栏单独一行入口（与「插件 / 自动化任务 / 上下文洞察」同一排），点它直接进入编辑界面；同时保留「设置 → Models」页底部的入口。可以浏览 OpenRouter 实时模型目录与各家 Provider 的价格 / 量化 / 可用性，保存分模型路由策略，并按模型导入到 DSH 的 OpenRouter 模型配置。
 
 本仓库同时是插件的发布仓库：仓库包含的是已构建产物，没有构建步骤，安装后即可运行。
 
@@ -18,7 +18,7 @@
 方式一：
 1. 在 DSH 桌面端打开 **插件 → 添加插件**。
 2. 输入 `dsh-openrouter-market`，点击 **安装**。
-3. 完全退出并重新启动 DSH，再打开 **设置 → 模型**。
+3. 完全退出并重新启动 DSH，再看侧边栏是否多出「OpenRouter 模型库」一行（也可以打开 **设置 → 模型**，底部同样有入口）。
 方式二：
 在添加插件栏输入 `https://github.com/greatZhaoFD/dsh-openrouter-market.git`
 
@@ -26,7 +26,7 @@
 
 1. **配置 OpenRouter API Key。** 在 DSH 的 **设置 → 模型 → 添加模型提供商** 中选择 OpenRouter，填入你的 OpenRouter API Key 并保存。如果已经有 `openrouter` 提供商，直接编辑该条目即可。插件默认读取 DSH 凭据 `OPENROUTER_API_KEY`。
 2. **把模型清单交给插件管理。** 首次切换时，建议在 DSH 原生的 OpenRouter 提供商设置中取消勾选「可用模型」里预选的模型，并保留提供商和 API Key。然后用插件导入实际需要的模型。已经通过插件导入的模型可以在插件的「本地配置」里查看。
-3. **导入需要的模型。** 在 **设置 → 模型** 底部打开 **OpenRouter 模型库**，搜索模型并点左侧箭头。展开后可查看各 Provider 的价格、延迟、吞吐和可用性。点击该模型的 **导入到 DSH 配置**，之后就可以在 DSH 的模型选择器中使用它。
+3. **导入需要的模型。** 点侧边栏的 **OpenRouter 模型库**（或 **设置 → 模型** 底部的同名入口），搜索模型并点左侧箭头。展开后可查看各 Provider 的价格、延迟、吞吐和可用性。点击该模型的 **导入到 DSH 配置**，之后就可以在 DSH 的模型选择器中使用它。关掉面板后，该页面上仍留有 **打开模型目录** 按钮，可以再次打开。
 4. **按需配置路由。** 在模型展开区设置 `Only`、`Ignore`、手动顺序或指标排序，然后点 **保存**。在 **本地配置** 页展开已导入的模型，可以查看已保存策略并点 **测试路由**。测试会发送一条真实请求，弹窗显示这次实际响应的 Provider。
 
 ## 配置
@@ -109,7 +109,8 @@ $DSH_HOME/storages/openrouter-models/routing.json
 
 | 现象 | 检查 |
 | --- | --- |
-| 「设置 → Models」底部没有条目 | 插件是否已启用；桌面端是否已**完全退出并重启**（Client bundle 只在启动时加载）。 |
+| 侧边栏没有「OpenRouter 模型库」一行 | 插件是否已启用；桌面端是否已**完全退出并重启**（Client bundle 只在启动时加载）。 |
+| 「设置 → Models」底部没有条目 | 同上；某些外壳（例如装了 ds-bot 的界面）会隐藏原生模型设置页，这时请用侧边栏入口。 |
 | 模型列表为空或 401 | `OPENROUTER_API_KEY` 是否已在 DSH 凭据管理中配置，名称与 `apiKeyEnv` 是否一致。 |
 | 想确认 Host 半区是否激活 | 看 `$DSH_HOME/storages/openrouter-models/host-alive.json` 的 `stage` / `mounted` 字段，或本机访问 `http://127.0.0.1:<端口>/api/openrouter-models/status`。 |
 | 想确认路由策略是否生效 | 看 `routing.json` 里是否有该模型 id；`/api/openrouter-models/routing/status` 的 `configEnabled` 为 `true` 且 `injected` 增长；`skipped` 增长通常是模型 id 不匹配或路径不是 `/chat/completions`。 |
@@ -127,8 +128,8 @@ npm run pack:check  # 查看 npm 打包内容
 发布流程：打标签并推送，GitHub Actions 会做校验、`npm pack` 并把 `.tgz` 附到 Release。
 
 ```powershell
-git tag v0.2.1
-git push origin v0.2.1
+git tag v0.3.0
+git push origin v0.3.0
 ```
 
 ## 许可证
