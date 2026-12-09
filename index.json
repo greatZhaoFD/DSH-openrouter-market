@@ -49,8 +49,8 @@
         "zh": "OpenRouter 模型库"
       },
       "description": {
-        "en": "Browse the live OpenRouter catalogue in DSH Settings → Models and merge picked models into the DSH OpenRouter model configuration.",
-        "zh": "在「设置 → Models」里浏览 OpenRouter 实时模型库（含各家 Provider 价格、量化、可用性），把勾选的模型合并进 DSH 的 OpenRouter 模型配置。"
+        "en": "Browse the live OpenRouter catalogue from a dedicated DSH sidebar row (or at the bottom of Settings → Models) and merge picked models into the DSH OpenRouter model configuration.",
+        "zh": "从侧边栏单独一行入口（或「设置 → Models」页底部）浏览 OpenRouter 实时模型库（含各家 Provider 价格、量化、可用性），把勾选的模型合并进 DSH 的 OpenRouter 模型配置。"
       },
       "icon": "icon.svg",
       "author": "greatZhaoFD",
@@ -75,6 +75,15 @@
         }
       },
       "versions": [
+        {
+          "version": "0.3.0",
+          "publishTimestamp": 1796814978,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/greatZhaoFD/dsh-openrouter-market",
+            "commit": "1b3c5bdf1af34123a69a3c8e842da30f938d6f26"
+          }
+        },
         {
           "version": "0.2.1",
           "publishTimestamp": 1794326276,
